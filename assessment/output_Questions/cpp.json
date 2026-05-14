@@ -1,0 +1,102 @@
+[
+  {
+    "question": "What will be the output of the following C++ code?\n\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 5;\n    cout << x++ + ++x;\n    return 0;\n}",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "Undefined Behavior"
+    ],
+    "answer": "Undefined Behavior"
+  },
+  {
+    "question": "What will be the output?\n\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 10;\n    int b = 3;\n    cout << a % b;\n    return 0;\n}",
+    "options": [
+      "3",
+      "1",
+      "0",
+      "Compilation Error"
+    ],
+    "answer": "1"
+  },
+  {
+    "question": "What will be the output of the following code?\n\n#include <iostream>\nusing namespace std;\n\nvoid func(int x) {\n    x = x + 5;\n}\n\nint main() {\n    int a = 10;\n    func(a);\n    cout << a;\n    return 0;\n}",
+    "options": [
+      "10",
+      "15",
+      "5",
+      "Compilation Error"
+    ],
+    "answer": "10"
+  },
+  {
+    "question": "What will be the output?\n\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int arr[] = {1, 2, 3, 4};\n    cout << *(arr + 2);\n    return 0;\n}",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "3"
+  },
+  {
+    "question": "What will be the output?\n\n#include <iostream>\nusing namespace std;\n\nclass Test {\npublic:\n    static int x;\n};\n\nint Test::x = 5;\n\nint main() {\n    Test t1, t2;\n    t1.x = 20;\n    cout << t2.x;\n    return 0;\n}",
+    "options": [
+      "5",
+      "20",
+      "0",
+      "Compilation Error"
+    ],
+    "answer": "20"
+  },
+  {
+    "question": "What will be the output?\n\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 8;\n    cout << (x >> 2);\n    return 0;\n}",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "answer": "2"
+  },
+  {
+    "question": "What will be the output of the following code?\n\n#include <iostream>\nusing namespace std;\n\nint main() {\n    char str[] = \"Hello\";\n    cout << sizeof(str);\n    return 0;\n}",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "Compilation Error"
+    ],
+    "answer": "6"
+  },
+  {
+    "question": "What will be the output?\n\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 5;\n    if(a = 10)\n        cout << \"True\";\n    else\n        cout << \"False\";\n    return 0;\n}",
+    "options": [
+      "True",
+      "False",
+      "Compilation Error",
+      "Runtime Error"
+    ],
+    "answer": "True"
+  },
+  {
+    "question": "What will be the output?\n\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int i;\n    for(i = 0; i < 5; i++);\n    cout << i;\n    return 0;\n}",
+    "options": [
+      "4",
+      "5",
+      "0",
+      "Compilation Error"
+    ],
+    "answer": "5"
+  },
+  {
+    "question": "What will be the output of the following C++ code?\n\n#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 1;\n    switch(x) {\n        case 1:\n            cout << \"A \";\n        case 2:\n            cout << \"B\";\n            break;\n        default:\n            cout << \"C\";\n    }\n    return 0;\n}",
+    "options": [
+      "A",
+      "B",
+      "A B",
+      "C"
+    ],
+    "answer": "A B"
+  }
+]

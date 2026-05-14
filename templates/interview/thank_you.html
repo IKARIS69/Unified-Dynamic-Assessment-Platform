@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Interview Completed</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f3f4f6;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+        }
+
+        .box{
+            background:white;
+            padding:50px;
+            border-radius:16px;
+            box-shadow:0 4px 20px rgba(0,0,0,0.1);
+            text-align:center;
+            width:500px;
+        }
+
+        h1{
+            color:#22c55e;
+            margin-bottom:20px;
+        }
+
+        p{
+            color:#6b7280;
+            line-height:1.7;
+            margin-bottom:30px;
+        }
+
+        a{
+            background:#111827;
+            color:white;
+            text-decoration:none;
+            padding:12px 24px;
+            border-radius:8px;
+            display:inline-block;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>
+        Interview Completed
+    </h1>
+
+    <p>
+        Thank you for completing the interview.<br>
+        Your responses have been evaluated successfully.
+    </p>
+
+    <a href="{% url 'candidate_dashboard' %}">
+        Go To Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

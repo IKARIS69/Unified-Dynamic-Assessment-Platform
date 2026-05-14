@@ -1,0 +1,450 @@
+{% extends 'accounts/base_dashboard.html' %}
+
+{% block title %}My Applications{% endblock %}
+
+{% block page_header %}
+<div class="page-header">
+    <h2 class="page-title">My Applications</h2>
+
+    <p class="page-subtitle">
+        Track your applications, assessments,
+        interviews and final rankings
+    </p>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= STATS SECTION ================= -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Available Jobs
+                </p>
+
+                <h3 class="fw-bold mb-0">
+                    {{ total_available_jobs }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    My Applications
+                </p>
+
+                <h3 class="fw-bold mb-0">
+                    {{ total_applications }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-2 col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Shortlisted
+                </p>
+
+                <h3 class="fw-bold text-info mb-0">
+                    {{ shortlisted_count }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-2 col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Selected
+                </p>
+
+                <h3 class="fw-bold text-success mb-0">
+                    {{ selected_count }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-2 col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <p class="text-muted mb-1">
+                    Rejected
+                </p>
+
+                <h3 class="fw-bold text-danger mb-0">
+                    {{ rejected_count }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= APPLICATION TABLE ================= -->
+
+<div class="card shadow-sm">
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover mb-0 align-middle">
+
+                <thead class="table-light text-center">
+
+                    <tr>
+
+                        <th class="text-start">
+                            Job Title
+                        </th>
+
+                        <th>
+                            Company
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Resume
+                        </th>
+
+                        <th>
+                            Assessment
+                        </th>
+
+                        <th>
+                            Interview
+                        </th>
+
+                        <th>
+                            Final Score
+                        </th>
+
+                        <th>
+                            Applied On
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for app in applications %}
+
+                    <tr>
+
+                        <!-- JOB TITLE -->
+
+                        <td class="fw-semibold text-start">
+
+                            {{ app.job.title }}
+
+                        </td>
+
+
+                        <!-- COMPANY -->
+
+                        <td>
+
+                            {{ app.job.company_name }}
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% if app.status == 'applied' %}
+
+                                <span class="badge bg-secondary">
+                                    Under Review
+                                </span>
+
+                            {% elif app.status == 'shortlisted' %}
+
+                                <span class="badge bg-info">
+                                    Shortlisted
+                                </span>
+
+                            {% elif app.status == 'selected' %}
+
+                                <span class="badge bg-success">
+                                    Selected
+                                </span>
+
+                            {% elif app.status == 'rejected' %}
+
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- RESUME SCORE -->
+
+                        <td>
+
+                            {% if app.score %}
+
+                                <span class="badge bg-dark">
+
+                                    {{ app.score }}%
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ASSESSMENT SCORE -->
+
+                        <td>
+
+                            {% if app.assessment_score %}
+
+                                <span class="badge bg-primary">
+
+                                    {{ app.assessment_score }}%
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- INTERVIEW SCORE -->
+
+                        <td>
+
+                            {% if app.interview_score %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    {{ app.interview_score }}%
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- FINAL SCORE -->
+
+                        <td>
+
+                            {% if app.final_score %}
+
+                                <span class="badge bg-success fs-6">
+
+                                    {{ app.final_score }}%
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- APPLIED DATE -->
+
+                        <td>
+
+                            {{ app.applied_at|date:"d M Y" }}
+
+                        </td>
+
+
+                        <!-- ACTION BUTTONS -->
+
+                        <td>
+
+                            <!-- Resume Upload -->
+
+                            {% if not app.resume %}
+
+                                <a href="{% url 'upload_resume' app.id %}"
+                                   class="btn btn-sm btn-outline-dark">
+
+                                    Upload Resume
+
+                                </a>
+
+                            <!-- Assessment -->
+
+                            {% elif app.status == 'shortlisted' and not app.test_completed %}
+
+                                <a href="{% url 'start_test_for_job' app.job.id %}"
+                                   class="btn btn-sm btn-success">
+
+                                    Start Assessment
+
+                                </a>
+
+                            <!-- Interview -->
+
+                            {% elif app.test_completed and not app.interview_score %}
+
+                                <a href="{% url 'start_interview' %}"
+                                   class="btn btn-sm btn-primary">
+
+                                    Start Interview
+
+                                </a>
+
+                            <!-- Completed -->
+
+                            {% elif app.final_score %}
+
+                                <span class="badge bg-success">
+
+                                    Process Completed
+
+                                </span>
+
+                            {% elif app.status == 'rejected' %}
+
+                                <button class="btn btn-sm btn-danger" disabled>
+
+                                    Rejected
+
+                                </button>
+
+                            {% elif app.status == 'selected' %}
+
+                                <button class="btn btn-sm btn-success" disabled>
+
+                                    Selected
+
+                                </button>
+
+                            {% else %}
+
+                                <button class="btn btn-sm btn-secondary" disabled>
+
+                                    Under Review
+
+                                </button>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="9"
+                            class="text-center py-5">
+
+                            <div class="text-muted mb-3 fs-5">
+
+                                You haven’t applied to any jobs yet.
+
+                            </div>
+
+                            <a href="{% url 'candidate_job_list' %}"
+                               class="btn btn-dark">
+
+                                Browse Available Jobs
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

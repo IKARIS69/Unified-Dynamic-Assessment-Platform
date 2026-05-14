@@ -1,0 +1,102 @@
+[
+  {
+    "question": "What will be the output of the following Java code?\n\npublic class Main {\n    public static void main(String[] args) {\n        int a = 2;\n        int b = 3;\n        int c = 4;\n        System.out.println(a + b * c);\n    }\n}",
+    "options": [
+      "20",
+      "14",
+      "24",
+      "9"
+    ],
+    "answer": "14"
+  },
+  {
+    "question": "What will be the output?\n\npublic class Main {\n    public static void main(String[] args) {\n        String str = null;\n        System.out.println(str);\n    }\n}",
+    "options": [
+      "null",
+      "NULL",
+      "Runtime Error",
+      "Compilation Error"
+    ],
+    "answer": "null"
+  },
+  {
+    "question": "What will be the output?\n\npublic class Main {\n    public static void main(String[] args) {\n        int x = 10;\n        x += 5 * 2;\n        System.out.println(x);\n    }\n}",
+    "options": [
+      "20",
+      "25",
+      "30",
+      "15"
+    ],
+    "answer": "20"
+  },
+  {
+    "question": "What will happen when the following code is executed?\n\npublic class Main {\n    public static void main(String[] args) {\n        int arr[] = new int[3];\n        System.out.println(arr[2]);\n    }\n}",
+    "options": [
+      "0",
+      "null",
+      "Garbage Value",
+      "Runtime Error"
+    ],
+    "answer": "0"
+  },
+  {
+    "question": "What will be the output?\n\npublic class Main {\n    public static void main(String[] args) {\n        for(int i = 0; i < 3; i++) {\n            System.out.print(i);\n        }\n    }\n}",
+    "options": [
+      "012",
+      "123",
+      "321",
+      "0 1 2"
+    ],
+    "answer": "012"
+  },
+  {
+    "question": "What will be the output?\n\npublic class Main {\n    public static void main(String[] args) {\n        double d = 9 / 2;\n        System.out.println(d);\n    }\n}",
+    "options": [
+      "4.5",
+      "4",
+      "4.0",
+      "5.0"
+    ],
+    "answer": "4.0"
+  },
+  {
+    "question": "What will be the output of the following code?\n\npublic class Main {\n    public static void main(String[] args) {\n        char ch = 65;\n        System.out.println(ch);\n    }\n}",
+    "options": [
+      "65",
+      "A",
+      "a",
+      "Compilation Error"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What will be the output?\n\npublic class Main {\n    public static void main(String[] args) {\n        int a = 5;\n        int b = 10;\n        System.out.println(a < b && b > 15);\n    }\n}",
+    "options": [
+      "true",
+      "false",
+      "0",
+      "1"
+    ],
+    "answer": "false"
+  },
+  {
+    "question": "What will be the output?\n\npublic class Main {\n    public static void main(String[] args) {\n        String s = \"JAVA\";\n        System.out.println(s.toLowerCase());\n    }\n}",
+    "options": [
+      "JAVA",
+      "java",
+      "Java",
+      "Compilation Error"
+    ],
+    "answer": "java"
+  },
+  {
+    "question": "What will be the output of the following code?\n\npublic class Main {\n    public static void main(String[] args) {\n        int x = 1;\n        do {\n            System.out.print(x + \" \");\n            x++;\n        } while(x <= 3);\n    }\n}",
+    "options": [
+      "1 2 3",
+      "0 1 2",
+      "1 2",
+      "2 3"
+    ],
+    "answer": "1 2 3"
+  }
+]

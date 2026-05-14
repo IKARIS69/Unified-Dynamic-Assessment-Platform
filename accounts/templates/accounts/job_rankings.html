@@ -1,0 +1,344 @@
+{% extends 'accounts/base_dashboard.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- ========================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ========================================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Candidate Rankings
+            </h2>
+
+            <p class="text-muted mb-0">
+                {{ job.title }} • {{ job.company_name }}
+            </p>
+
+        </div>
+
+        <div>
+
+            <span class="badge bg-dark fs-6 px-3 py-2">
+
+                Total Candidates:
+                {{ applications|length }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- RANKINGS TABLE -->
+    <!-- ========================================= -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4 class="mb-0">
+
+                Final Candidate Rankings
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if applications %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark text-center">
+
+                        <tr>
+
+                            <th>
+                                Rank
+                            </th>
+
+                            <th class="text-start">
+                                Candidate
+                            </th>
+
+                            <th>
+                                Resume
+                            </th>
+
+                            <th>
+                                Assessment
+                            </th>
+
+                            <th>
+                                Interview
+                            </th>
+
+                            <th>
+                                Final Score
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for result in applications %}
+
+                        <tr>
+
+                            <!-- RANK -->
+
+                            <td class="text-center">
+
+                                {% if forloop.counter == 1 %}
+
+                                    <span class="badge bg-warning text-dark fs-6">
+
+                                        🏆 #1
+
+                                    </span>
+
+                                {% elif forloop.counter == 2 %}
+
+                                    <span class="badge bg-secondary fs-6">
+
+                                        #2
+
+                                    </span>
+
+                                {% elif forloop.counter == 3 %}
+
+                                    <span class="badge bg-dark fs-6">
+
+                                        #3
+
+                                    </span>
+
+                                {% else %}
+
+                                    <strong>
+
+                                        #{{ forloop.counter }}
+
+                                    </strong>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- CANDIDATE -->
+
+                            <td class="text-start">
+
+                                <div class="fw-semibold">
+
+                                    {{ result.candidate.email }}
+
+                                </div>
+
+                                <small class="text-muted">
+
+                                    Applied:
+                                    {{ result.applied_at|date:"d M Y" }}
+
+                                </small>
+
+                            </td>
+
+
+                            <!-- RESUME SCORE -->
+
+                            <td class="text-center">
+
+                                {% if result.score %}
+
+                                    <span class="badge bg-dark">
+
+                                        {{ result.score }}%
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+
+                                        Pending
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ASSESSMENT SCORE -->
+
+                            <td class="text-center">
+
+                                {% if result.assessment_score %}
+
+                                    <span class="badge bg-primary">
+
+                                        {{ result.score }}%
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+
+                                        Pending
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- INTERVIEW SCORE -->
+
+                            <td class="text-center">
+
+                                {% if result.interview_score %}
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        {{ result.interview_score }}%
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+
+                                        Pending
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- FINAL SCORE -->
+
+                            <td class="text-center">
+
+                                {% if result.final_score %}
+
+                                    <span class="badge bg-success fs-6">
+
+                                        {{ result.final_score }}%
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+
+                                        Pending
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td class="text-center">
+
+                                {% if result.status == 'shortlisted' %}
+
+                                    <span class="badge bg-info">
+
+                                        Shortlisted
+
+                                    </span>
+
+                                {% elif result.status == 'selected' %}
+
+                                    <span class="badge bg-success">
+
+                                        Selected
+
+                                    </span>
+
+                                {% elif result.status == 'rejected' %}
+
+                                    <span class="badge bg-danger">
+
+                                        Rejected
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+
+                                        {{ result.status }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <!-- EMPTY STATE -->
+
+            <div class="alert alert-warning mb-0 text-center py-4">
+
+                <h5 class="mb-2">
+
+                    No applications found
+
+                </h5>
+
+                <p class="mb-0 text-muted">
+
+                    Candidates will appear here after applying.
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
